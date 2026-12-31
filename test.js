@@ -115,3 +115,16 @@ test('pass arguments to the callback', function (t) {
     t.equal(arg, 42, 'argument matches')
   }, 50, 42)
 })
+
+test('reschedule to zero fires immediately', function (t) {
+  t.plan(1)
+
+  const start = Date.now()
+  const timer = retimer(function () {
+    t.ok(Date.now() - start < 200, 'it was rescheduled to zero!')
+  }, 500)
+
+  setTimeout(function () {
+    timer.reschedule(0)
+  }, 20)
+})
