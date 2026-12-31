@@ -27,7 +27,7 @@ class Retimer {
   }
 
   reschedule (timeout) {
-    if (!timeout) {
+    if (timeout === undefined) {
       timeout = this._scheduled
     }
     const now = getTime()
